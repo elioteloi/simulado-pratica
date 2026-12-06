@@ -13,3 +13,4 @@ Credenciais: `avaliador` / `senai123`. A rota pública é `GET /status`; todas a
 
 Principais rotas: `POST/GET /salas`, `GET /salas/{id}`, `POST/GET /reservas`, `GET/PUT /reservas/{id}` e `PATCH /reservas/{id}/cancelamento`.
 # simulado-pratica
+# simulado-pratica
