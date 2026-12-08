@@ -30,7 +30,7 @@ public class ReservaService {
         Reserva reserva = new Reserva();
         preencher(reserva, request, sala);
         reserva.setStatus(StatusReserva.AGENDADA);
-        return resposta(repository.save(reserva));
+            return resposta(repository.save(reserva));
     }
 
     @Transactional(readOnly = true)
