@@ -1,6 +1,6 @@
 package br.com.senai.reservas.repository;
 
-import br.com.senai.reservas.domain.Categoria;
+import br.com.senai.reservas.domain.Chamado;
 import org.springframework.data.jpa.repository.JpaRepository;
 
-public interface ChamadaRepository extends JpaRepository<Categoria, Long> {}
+public interface ChamadoRepository extends JpaRepository<Chamado, Long> {}

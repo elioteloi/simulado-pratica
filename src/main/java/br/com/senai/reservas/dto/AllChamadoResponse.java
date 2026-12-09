@@ -1,6 +1,7 @@
 package br.com.senai.reservas.dto;
 
-public record CategoriaRequest(
+
+public record AllChamadoResponse(
         Long id,
         String titulo,
         String  descricao,

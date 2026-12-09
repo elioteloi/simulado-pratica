@@ -2,20 +2,14 @@ package br.com.senai.reservas.domain;
 
 import jakarta.persistence.Column;
 import jakarta.persistence.Entity;
-import jakarta.persistence.EnumType;
-import jakarta.persistence.Enumerated;
-import jakarta.persistence.FetchType;
 import jakarta.persistence.GeneratedValue;
 import jakarta.persistence.GenerationType;
 import jakarta.persistence.Id;
-import jakarta.persistence.JoinColumn;
-import jakarta.persistence.ManyToOne;
 import jakarta.persistence.Table;
-import java.time.LocalDateTime;
 
 @Entity
 @Table(name = "categoria")
-public class Categoria {
+public class Chamado {
     @Id
     @GeneratedValue(strategy = GenerationType.IDENTITY)
     private Long id;
@@ -52,11 +46,11 @@ public class Categoria {
         return prioridade;
     }
 
-    public String setTitulo(String nome) {
+    public String setTitulo(String titulo) {
         return this.titulo = titulo;
     }
 
-    public String setDescricao(String nome) {
+    public String setDescricao(String descricao) {
         return this.descricao = descricao;
     }
 

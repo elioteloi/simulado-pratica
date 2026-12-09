@@ -1,33 +1,34 @@
 package br.com.senai.reservas.service;
 
-import br.com.senai.reservas.domain.Categoria;
-import br.com.senai.reservas.dto.CategoriaRequest;
-import br.com.senai.reservas.dto.CategoriaResponse;
+import br.com.senai.reservas.domain.Chamado;
+import br.com.senai.reservas.dto.AllChamadoResponse;
+import br.com.senai.reservas.dto.ChamadoRequest;
+import br.com.senai.reservas.dto.ChamadoResponse;
 import br.com.senai.reservas.exception.RecursoNaoEncontradoException;
-import br.com.senai.reservas.repository.CategoriaRepository;
+import br.com.senai.reservas.repository.ChamadoRepository;
 import org.springframework.stereotype.Service;
 
 import java.util.List;
 
 @Service
-public class CategoriaService {
-    private final CategoriaRepository categoriaRepository;
+public class ChamadoService {
+    private final ChamadoRepository chamadoRepository;
 
-    public CategoriaService(CategoriaRepository repository) {
-        this.categoriaRepository = repository;
+    public ChamadoService(ChamadoRepository repository) {
+        this.chamadoRepository = repository;
     }
 
-    public CategoriaResponse create(CategoriaRequest request) {
-        Categoria categoria = new Categoria();
+    public ChamadoResponse create(ChamadoRequest request) {
+        Chamado chamado = new Chamado();
 
-        categoria.setTitulo(request.titulo());
-        categoria.setDescricao(request.descricao());
-        categoria.setLocal(request.local());
-        categoria.setPrioridade(request.prioridade());
+        chamado.setTitulo(request.titulo());
+        chamado.setDescricao(request.descricao());
+        chamado.setLocal(request.local());
+        chamado.setPrioridade(request.prioridade());
 
-        Categoria salvo = categoriaRepository.save(categoria);
+        Chamado salvo = chamadoRepository.save(chamado);
 
-        return new CategoriaResponse(
+        return new ChamadoResponse(
                 salvo.getTitulo(),
                 salvo.getDescricao(),
                 salvo.getLocal(),
@@ -35,51 +36,65 @@ public class CategoriaService {
         );
     }
 
-    public List<CategoriaResponse> read() {
-        return categoriaRepository.findAll()
+    public List<AllChamadoResponse> read() {
+        return chamadoRepository.findAll()
                 .stream()
-                .map(categoria -> new CategoriaResponse(
-                        categoria.getTitulo(),
-                        categoria.getDescricao(),
-                        categoria.getLocal(),
-                        categoria.getPrioridade()))
+                .map(chamado -> new AllChamadoResponse(
+                        chamado.getId(),
+                        chamado.getTitulo(),
+                        chamado.getDescricao(),
+                        chamado.getLocal(),
+                        chamado.getPrioridade()))
                 .toList();
     }
 
-    public CategoriaResponse update(CategoriaRequest request) {
-        Categoria categoria = categoriaRepository.findById(request.id())
+    public ChamadoResponse getOne(Long id) {
+        Chamado chamado = chamadoRepository.findById(id)
                 .orElseThrow(() -> new RecursoNaoEncontradoException(
-                        "categoria não encontrada."));
+                        "chamado não encontrada."));
 
-        new CategoriaResponse(
-                categoria.setTitulo(request.titulo()),
-                categoria.setDescricao(request.descricao()),
-                categoria.setLocal(request.local()),
-                categoria.setPrioridade(request.prioridade())
-        );
-
-        categoriaRepository.save(categoria);
-
-        return new CategoriaResponse(
-                categoria.setTitulo(request.titulo()),
-                categoria.setDescricao(request.descricao()),
-                categoria.setLocal(request.local()),
-                categoria.setPrioridade(request.prioridade())
+        return new ChamadoResponse(
+                chamado.getTitulo(),
+                chamado.getDescricao(),
+                chamado.getLocal(),
+                chamado.getPrioridade()
         );
     }
 
-    public CategoriaResponse delete(CategoriaRequest request) {
-        Categoria categoria = categoriaRepository.findById(request.id())
+    public ChamadoResponse update(Long id, ChamadoRequest request) {
+        Chamado chamado = chamadoRepository.findById(id)
                 .orElseThrow(() -> new RecursoNaoEncontradoException(
-                        "categoria não encontrado."));
+                        "chamado não encontrada."));
 
-        categoriaRepository.deleteById(request.id());
+        new ChamadoResponse(
+                chamado.setTitulo(request.titulo()),
+                chamado.setDescricao(request.descricao()),
+                chamado.setLocal(request.local()),
+                chamado.setPrioridade(request.prioridade())
+        );
 
-        return new CategoriaResponse(
-                categoria.getTitulo(),
-                categoria.getDescricao(),
-                categoria.getLocal(),
-                categoria.getPrioridade()
+        chamadoRepository.save(chamado);
+
+        return new ChamadoResponse(
+                chamado.setTitulo(request.titulo()),
+                chamado.setDescricao(request.descricao()),
+                chamado.setLocal(request.local()),
+                chamado.setPrioridade(request.prioridade())
+        );
+    }
+
+    public ChamadoResponse delete(ChamadoRequest request) {
+        Chamado chamado = chamadoRepository.findById(request.id())
+                .orElseThrow(() -> new RecursoNaoEncontradoException(
+                        "chamado não encontrado."));
+
+        chamadoRepository.deleteById(request.id());
+
+        return new ChamadoResponse(
+                chamado.getTitulo(),
+                chamado.getDescricao(),
+                chamado.getLocal(),
+                chamado.getPrioridade()
         );
     }
 }

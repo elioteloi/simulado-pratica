@@ -1,6 +1,6 @@
 package br.com.senai.reservas.dto;
 
-public record CategoriaResponse(
+public record ChamadoResponse(
         String titulo,
         String  descricao,
         String local,

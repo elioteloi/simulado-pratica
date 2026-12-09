@@ -1,7 +1,8 @@
 package br.com.senai.reservas.controller;
 
-import br.com.senai.reservas.dto.CategoriaRequest;
-import br.com.senai.reservas.dto.CategoriaResponse;
+import br.com.senai.reservas.dto.AllChamadoResponse;
+import br.com.senai.reservas.dto.ChamadoRequest;
+import br.com.senai.reservas.dto.ChamadoResponse;
 import br.com.senai.reservas.service.ChamadoService;
 import org.springframework.http.HttpStatus;
 import org.springframework.http.ResponseEntity;
@@ -10,32 +11,37 @@ import org.springframework.web.bind.annotation.*;
 import java.util.List;
 
 @RestController
-@RequestMapping("/categoria")
-public class CategoriaController {
+@RequestMapping("/chamados")
+public class ChamadoController {
 
     private final ChamadoService chamadoService;
 
-    public CategoriaController(ChamadoService chamadoService) {
+    public ChamadoController(ChamadoService chamadoService) {
         this.chamadoService = chamadoService;
     }
 
     @PostMapping
-    public ResponseEntity<CategoriaResponse> create(@RequestBody CategoriaRequest request) {
+    public ResponseEntity<ChamadoResponse> create(@RequestBody ChamadoRequest request) {
         return ResponseEntity.status(HttpStatus.CREATED).body(chamadoService.create(request));
     }
 
     @GetMapping
-    public List<CategoriaResponse> read() {
+    public List<AllChamadoResponse> read() {
         return chamadoService.read();
     }
 
+    @GetMapping("/{id}")
+    public ChamadoResponse getOne(@RequestParam Long id) {
+        return chamadoService.getOne(id);
+    }
+
     @PutMapping
-    public CategoriaResponse update(@RequestBody CategoriaRequest request) {
-        return chamadoService.update(request);
+    public ChamadoResponse update(@RequestParam Long id, @RequestBody ChamadoRequest request) {
+        return chamadoService.update(id, request);
     }
 
     @DeleteMapping
-    public CategoriaResponse delete(@RequestBody CategoriaRequest request) {
+    public ChamadoResponse delete(@RequestBody ChamadoRequest request) {
         return chamadoService.delete(request);
     }
 }
